@@ -8,6 +8,61 @@ All notable changes to Jamong-Harvest will be documented in this file.
 
 ---
 
+## [26.11.0] - 2026-10-19
+
+Claude Code 플러그인 마켓플레이스 `jamong-harvest`로 자체 스킬과 함께 쓰는 외부 플러그인을 한 곳에서 설치할 수 있게 되었습니다. 글쓰기 편집 스킬 `no-ai-slop`을 추가하고, `jamong` 스킬의 git·버전·배포 규칙을 보강했습니다.
+
+### 설치 방법
+
+```bash
+# Claude Code
+claude plugin marketplace add MiningLabs/Jamong-Harvest
+claude plugin install jamong@jamong-harvest            # 자체 스킬 (jamong, no-ai-slop)
+claude plugin install oh-my-claudecode@jamong-harvest  # 외부 플러그인은 필요한 것만
+claude plugin install agent-skills@jamong-harvest
+claude plugin install humanize-korean@jamong-harvest
+
+# Codex
+npx skills add MiningLabs/Jamong-Harvest -g -y -s '*' -a codex
+```
+
+### Added
+
+- `.claude-plugin/marketplace.json`: Claude Code 플러그인 마켓플레이스 `jamong-harvest`
+  - 자체 플러그인 `jamong` — `skills/` 아래 스킬(`jamong`, `no-ai-slop`)만 노출 (`/jamong:jamong`, `/jamong:no-ai-slop`)
+  - 외부 플러그인 `oh-my-claudecode`, `agent-skills`, `humanize-korean` — 원본 GitHub 저장소 위치만 등록하며 코드는 복사하지 않음
+- `skills/no-ai-slop/`: 글쓴이 말투는 살리고 AI 티 나는 패턴을 걷어내는 글쓰기 편집 스킬 (`SKILL.md`, 자체 점검표 `eval.md`)
+- Codex용 `npx skills` 설치 지원 — `npx skills add MiningLabs/Jamong-Harvest -a codex`로 `~/.agents/skills`에 설치
+- `skills/jamong/references/git-workflow.md`
+  - 되돌리기 어려운 명령(`push --force`, `reset --hard`, `branch -D`, push한 커밋의 rebase/amend 등) 명시 요청 없이 실행 금지
+  - 커밋 전 범위 확인, 비밀정보(`.env`, 키·토큰) 스테이징 금지
+  - AI 도구의 `Co-Authored-By` trailer 유지
+- `skills/jamong/SKILL.md`: 사용자 입력·외부 API 등 신뢰 경계 검증은 생략하지 않는다는 예외 조항
+
+### Changed
+
+- 버전이 확정된 커밋 제목 형식을 실제 이력에 맞춰 `<접두사>: <버전> <요약>`으로 통일 (기존 `chore: <버전> 릴리즈` 대체)
+- `skills/jamong/references/versioning.md`
+  - 릴리즈 워크플로가 있는 저장소에서는 GitHub Release를 수동으로 만들지 않음
+  - 커밋 전 버전 항목이 있으면 새 버전을 만들지 않고 그 항목에 누적
+  - 연도 변경 시 첫 버전 기준 명확화 (기능 추가 `26.1.0`, 수정 `26.0.1`)
+- `skills/jamong/SKILL.md`: 비표준 frontmatter(`allowed_tools`, `run_as`) 제거, description을 트리거 키워드 중심으로 정리
+- `README.md`
+  - 설치 방법을 Claude Code 마켓플레이스(권장) / Codex npx / curl(`jamong`만)로 정리하고 원본 마켓플레이스와의 중복 설치 주의 추가
+  - "외부 스킬·플러그인" 절 추가 — `oh-my-claudecode`, `agent-skills`, `humanize-korean`, `find-skills`의 설명·주요 스킬·설치 방법·출처·라이선스 (Orca 관련, Codex 내장 스킬, Figma 플러그인 제외)
+- `SPEC.md`: 독립 범용 스킬은 `skills/<name>/` 형제 폴더로 허용(개발 규칙은 `jamong`에만), 외부 스킬 복사 금지, 마켓플레이스 구조·검증 방법, `skills/`·외부 플러그인 변경 시 `marketplace.json`·README 동시 수정 규칙 추가
+- `docs/guide.md`: 구성 요소와 설치 방법·경로를 마켓플레이스 기준으로 갱신
+
+### Fixed
+
+- `skills/jamong/references/deploy.md`
+  - digest 비교가 로컬 이미지 ID와 레지스트리 digest를 비교해 항상 다르게 나오던 문제 수정 — `RepoDigests`와 `docker buildx imagetools inspect`의 manifest digest끼리 비교
+  - 존재하지 않는 `docker compose pull --check` 옵션 제거, `diun`은 알림 전용임을 명시
+  - Apple Silicon에서 빌드한 이미지가 amd64 서버에서 실행되지 않던 문제 — `docker buildx build --platform linux/amd64` 사용
+  - 자동 업데이트 명령은 서버 스크립트가 실행하며 Agent가 직접 실행하지 않음, Watchtower 금지 이유 추가
+
+---
+
 ## [26.10.1] - 2026-10-08
 
 ### Changed

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "jamong-harvest",
+  "description": "Jamong AI 개발 환경 통합 마켓플레이스 — 자체 스킬(jamong, no-ai-slop)과 함께 쓰는 외부 플러그인",
+  "owner": {
+    "name": "Jamong",
+    "url": "https://github.com/MiningLabs"
+  },
+  "plugins": [
+    {
+      "name": "jamong",
+      "description": "Jamong 자체 스킬 — jamong(개발 작업 공통 규칙: 관리자 권한 금지, 코딩 규율, 완료 보고, git·버전·배포 규칙), no-ai-slop(글쓰기 편집)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/jamong",
+        "./skills/no-ai-slop"
+      ],
+      "category": "productivity",
+      "homepage": "https://github.com/MiningLabs/Jamong-Harvest"
+    },
+    {
+      "name": "oh-my-claudecode",
+      "description": "멀티 에이전트 오케스트레이션 (외부: Yeachan-Heo/oh-my-claudecode, MIT)",
+      "source": {
+        "source": "github",
+        "repo": "Yeachan-Heo/oh-my-claudecode"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "license": "MIT"
+    },
+    {
+      "name": "agent-skills",
+      "description": "스펙부터 배포까지 개발 생애주기 스킬 (외부: addyosmani/agent-skills, MIT)",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills"
+      },
+      "category": "development",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "humanize-korean",
+      "description": "AI가 쓴 한글 윤문 (외부: epoko77-ai/im-not-ai, MIT)",
+      "source": {
+        "source": "github",
+        "repo": "epoko77-ai/im-not-ai"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/epoko77-ai/im-not-ai",
+      "license": "MIT"
+    }
+  ]
+}

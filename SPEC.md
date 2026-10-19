@@ -58,12 +58,15 @@ printf '%s\n' '{"tool_name":"Bash","tool_input":{"command":"git status"}}' \
 ```text
 Jamong-Harvest/
 ├── skills/
-│   └── jamong/                     # Claude Code / Codex 공통 단일 스킬
-│       ├── SKILL.md                # 공통 규칙: 관리자 권한 금지, 코딩 규율, 완료 보고
-│       └── references/
-│           ├── git-workflow.md     # 브랜치/커밋 규칙 (main 직접 푸시 허용)
-│           ├── versioning.md       # CHANGELOG 기반 버전·릴리즈 규칙
-│           └── deploy.md           # Docker 이미지 배포 규칙 (digest 기반)
+│   ├── jamong/                     # Jamong 개발 규칙 스킬 (Claude Code / Codex 공통)
+│   │   ├── SKILL.md                # 공통 규칙: 관리자 권한 금지, 코딩 규율, 완료 보고
+│   │   └── references/
+│   │       ├── git-workflow.md     # 브랜치/커밋 규칙 (main 직접 푸시 허용)
+│   │       ├── versioning.md       # CHANGELOG 기반 버전·릴리즈 규칙
+│   │       └── deploy.md           # Docker 이미지 배포 규칙 (digest 기반)
+│   └── no-ai-slop/                 # 글쓰기 편집 스킬 (SKILL.md + eval.md)
+├── .claude-plugin/
+│   └── marketplace.json            # Claude Code 마켓플레이스 jamong-harvest (자체 플러그인 jamong + 외부 플러그인 출처)
 ├── templates/
 │   ├── CLAUDE.md           # Claude Code 프로젝트 운영 템플릿
 │   └── AGENTS.md           # Codex/OMX 및 범용 에이전트 운영 템플릿
@@ -83,7 +86,10 @@ Jamong-Harvest/
 **핵심 설계 결정**
 
 - 스킬은 단일 스킬 `jamong`으로 관리 — 항상 적용되는 공통 규칙은 `SKILL.md`, 상황별 규칙은 `references/`로 분리해 필요한 파일만 읽음 (Claude Code / Codex 공통, 플랫폼별 파일 분리 없음)
-- 설치는 스크립트 없이 curl + tar — 재설치 시 `jamong/` 폴더를 지운 뒤 풀어 이전 파일이 남지 않게 함
+- 개발 규칙은 `jamong` 하나에만 추가하고, 규칙이 아닌 독립 범용 스킬(예: `no-ai-slop`)은 `skills/<name>/` 형제 폴더로 둠 — 직접 관리하는 스킬만 포함하고 외부 저장소 스킬은 복사하지 않음
+- 설치 경로는 도구별로 하나씩 — Claude Code는 마켓플레이스 `jamong-harvest`(`main` 기준), Codex는 `npx skills add MiningLabs/Jamong-Harvest -a codex`(`main` 기준), `jamong`만 필요하면 curl + tar(릴리스 기준). curl 재설치 시 `jamong/` 폴더를 지운 뒤 풀어 이전 파일이 남지 않게 함
+- 마켓플레이스의 자체 플러그인 `jamong`은 `source: "./"`, `strict: false`, `skills` 배열로 `skills/` 아래 스킬만 노출 (저장소의 `hooks/`, `templates/`는 플러그인에 포함되지 않음)
+- 외부 플러그인은 마켓플레이스에 원본 GitHub 저장소(`source: github`)만 등록 — 코드를 복사·재배포하지 않으며, 설치 시 원본에서 직접 받음. 커밋 고정(`sha`) 없이 원본 최신을 따름
 - GitHub Actions는 `YY.N.N` 패턴 태그에만 트리거됨
 
 ---
@@ -99,8 +105,6 @@ description: >
   트리거 조건 설명.
   (1) 상황1
   (2) 상황2
-allowed_tools: []
-run_as: inline
 ---
 
 # <Title>
@@ -136,6 +140,7 @@ run_as: inline
 | hook safe pass | `printf` + `node` pipe 테스트 (무출력 확인) |
 | 스킬 설치 결과 | 임시 HOME에 `tar xz` 후 `ls -R $HOME/.claude/skills/jamong` |
 | 인코딩 | `.editorconfig` 준수 여부 — `file <skill>.md` 로 확인 |
+| 마켓플레이스 | `claude plugin validate --strict .` 통과, 격리 설정(`CLAUDE_CONFIG_DIR=<임시폴더>`)에서 `marketplace add .` 후 `plugin install` · `plugin details jamong@jamong-harvest`로 스킬 목록 확인 |
 **향후 과제**: GitHub Actions에 자동 검증 step 추가 고려 (hook 동작)
 
 ---
@@ -147,6 +152,8 @@ run_as: inline
 - 스킬 파일 수정 시 UTF-8 / LF 인코딩 유지
 - 규칙 추가 시 `CHANGELOG.md`에 Added 항목 기록
 - SKILL.md YAML frontmatter 형식 준수
+- `skills/`에 스킬을 추가·삭제하면 `marketplace.json`의 `jamong` 플러그인 `skills` 배열도 함께 수정
+- 외부 플러그인을 추가·삭제하면 `marketplace.json`과 README "외부 스킬·플러그인" 절(설명·출처 링크·라이선스·설치 방법)을 함께 수정
 
 ### Ask First (먼저 확인)
 - 기존 스킬 내용을 실질적으로 변경하는 경우
@@ -159,8 +166,9 @@ run_as: inline
 - `sudo`, `doas`, `pkexec` 직접 실행
 - 스킬 파일을 LLM별로 분리 (단일 소스 원칙 위반)
 - 테스트 없이 hook 로직 변경
-- `skills/jamong/` 외에 별도 스킬을 추가해 단일 스킬 구조를 깨뜨림 (규칙은 `SKILL.md` 또는 `references/`에 추가)
+- 개발 규칙을 `jamong` 밖의 별도 스킬로 분리 (규칙은 `skills/jamong/SKILL.md` 또는 `references/`에 추가)
+- 외부 저장소 스킬을 `skills/`에 복사해 포함 (원본 저장소에서 `npx skills add`로 설치)
 
 ---
 
-*최종 갱신: 2026-10-08 (v26.10.0 기준, 단일 스킬 `jamong` 통합 · MCP 서버 제거 · curl 설치)*
+*최종 갱신: 2026-10-19 (v26.11.0 기준, `no-ai-slop` 스킬 추가 · Claude Code 마켓플레이스 · `npx skills` 설치 지원)*

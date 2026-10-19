@@ -10,7 +10,9 @@
 
 | 경로 | 용도 |
 |------|------|
-| `skills/jamong/` | Claude Code / Codex 공통 단일 스킬 (`SKILL.md` + `references/`) |
+| `skills/jamong/` | Jamong 개발 규칙 스킬 (`SKILL.md` + `references/`) |
+| `skills/no-ai-slop/` | 글쓰기 편집 스킬 (`SKILL.md` + `eval.md`) |
+| `.claude-plugin/marketplace.json` | Claude Code 마켓플레이스 `jamong-harvest` (자체 플러그인 `jamong` + 외부 플러그인 출처) |
 | `templates/CLAUDE.md` | Claude Code 프로젝트별 운영 규칙 템플릿 |
 | `templates/AGENTS.md` | Codex/OMX 및 범용 에이전트 운영 규칙 템플릿 |
 | `hooks/claude/block-sudo-bash.mjs` | Claude Code Bash PreToolUse 관리자 명령 차단 hook |
@@ -20,10 +22,17 @@
 
 ## 2. 스킬 설치
 
-GitHub Release의 `jamong.tar.gz`를 curl로 받아 각 LLM 스킬 경로에 바로 풉니다. Linux/macOS·Windows 명령과 이전 버전 스킬 정리 방법은 [README.md](../README.md#스킬-설치)를 참고하세요.
+Claude Code는 플러그인 마켓플레이스, Codex는 `npx skills`로 설치합니다. `jamong`만 필요하면 GitHub Release의 `jamong.tar.gz`를 curl로 받아 스킬 경로에 바로 풀어도 됩니다. 외부 플러그인, 업데이트·삭제, 중복 설치 주의, Windows 명령, 이전 버전 스킬 정리 방법은 [README.md](../README.md#스킬-설치)를 참고하세요.
 
 ```bash
-# 예: Claude Code
+# Claude Code: 마켓플레이스 추가 후 자체 스킬 플러그인 설치
+claude plugin marketplace add MiningLabs/Jamong-Harvest
+claude plugin install jamong@jamong-harvest
+
+# Codex: 자체 스킬 전체 설치
+npx skills add MiningLabs/Jamong-Harvest -g -y -s '*' -a codex
+
+# curl: Claude Code에 jamong만 설치
 rm -rf ~/.claude/skills/jamong && mkdir -p ~/.claude/skills && \
 curl -fsSL https://github.com/MiningLabs/Jamong-Harvest/releases/latest/download/jamong.tar.gz | tar xz -C ~/.claude/skills
 ```
@@ -32,9 +41,10 @@ curl -fsSL https://github.com/MiningLabs/Jamong-Harvest/releases/latest/download
 
 | LLM | 경로 |
 |-----|------|
-| Claude Code | `~/.claude/skills/jamong/` |
+| Claude Code (플러그인) | `~/.claude/plugins/cache/jamong-harvest/jamong/<커밋>/skills/` |
+| Claude Code (curl) | `~/.claude/skills/jamong/` |
 | Codex | `~/.agents/skills/jamong/` |
-| Codex (호환) | `~/.codex/skills/jamong/` |
+| Codex (curl 호환) | `~/.codex/skills/jamong/` |
 
 ---
 

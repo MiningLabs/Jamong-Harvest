@@ -2,10 +2,8 @@
 name: jamong
 description: >
   Jamong 개발 작업 공통 규칙. 코드 작성·수정, 작업 완료 보고, 관리자 권한 명령(sudo/doas/pkexec) 시도,
-  git 명령(add/commit/push/branch/merge/rebase), 버전·CHANGELOG·tag·릴리즈, Docker 이미지 빌드·배포 시 적용한다.
-  공통 규칙은 이 파일에, 상황별 규칙은 references/에 있다.
-allowed_tools: []
-run_as: inline
+  git 명령(add/commit/push/branch/merge/rebase/reset), 커밋 메시지 작성, 버전·CHANGELOG·tag·릴리즈,
+  Docker 이미지 빌드·배포 시 적용한다.
 ---
 
 # Jamong 공통 규칙
@@ -14,7 +12,7 @@ run_as: inline
 
 | 상황 | 참고 파일 |
 |------|-----------|
-| git add / commit / push / branch / merge / rebase, 브랜치 생성·전환 | [references/git-workflow.md](references/git-workflow.md) |
+| git add / commit / push / branch / merge / rebase / reset, 커밋 메시지 작성, 브랜치 생성·전환 | [references/git-workflow.md](references/git-workflow.md) |
 | 버전 올리기, CHANGELOG 작성·수정, git tag, GitHub Release | [references/versioning.md](references/versioning.md) |
 | Docker 이미지 빌드·DockerHub 배포, digest 기반 자동 업데이트 | [references/deploy.md](references/deploy.md) |
 
@@ -72,6 +70,7 @@ sudo apt install build-essential
 - 투기적 기능, future-proof 추상화, 불필요한 구성 가능성을 금지한다.
 - 단일 사용 코드에 추상화를 도입하지 않는다.
 - 불필요한 에러 핸들링, 폴백, 검증을 추가하지 않는다.
+  - 예외: 사용자 입력, 외부 API 응답, 파일·환경변수 등 신뢰 경계에서 들어오는 값의 검증과 보안 처리는 생략하지 않는다.
 
 ### Surgical Changes
 
