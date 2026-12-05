@@ -2,8 +2,9 @@
 name: jamong
 description: >
   Jamong 개발 작업 공통 규칙. 코드 작성·수정, 작업 완료 보고, 관리자 권한 명령(sudo/doas/pkexec) 시도,
-  git 명령(add/commit/push/branch/merge/rebase/reset), 커밋 메시지 작성, 버전·CHANGELOG·tag·릴리즈,
+  git 명령(add/commit/push/branch/merge/rebase/reset), 커밋 메시지 작성, PR 생성·머지, 버전·CHANGELOG·tag·릴리즈,
   Docker 이미지 빌드·배포 시 적용한다.
+  코드·git·버전·배포와 무관한 일반 질문이나 설명 요청, 글 편집(no-ai-slop·humanize-korean 담당)에는 적용하지 않는다.
 ---
 
 # Jamong 공통 규칙
@@ -12,7 +13,7 @@ description: >
 
 | 상황 | 참고 파일 |
 |------|-----------|
-| git add / commit / push / branch / merge / rebase / reset, 커밋 메시지 작성, 브랜치 생성·전환 | [references/git-workflow.md](references/git-workflow.md) |
+| git add / commit / push / branch / merge / rebase / reset, 커밋 메시지 작성, 브랜치 생성·전환, PR 생성·머지 | [references/git-workflow.md](references/git-workflow.md) |
 | 버전 올리기, CHANGELOG 작성·수정, git tag, GitHub Release | [references/versioning.md](references/versioning.md) |
 | Docker 이미지 빌드·DockerHub 배포, digest 기반 자동 업데이트 | [references/deploy.md](references/deploy.md) |
 

@@ -8,6 +8,35 @@ All notable changes to Jamong-Harvest will be documented in this file.
 
 ---
 
+## [26.12.0] - 2026-12-05
+
+`jamong` git 규칙을 PR 기반으로 바꿨습니다. `main`에 직접 반영하지 않고 PR을 squash 머지하며, 머지 후 작업 브랜치를 정리합니다. 함께 저장소 구조를 [janestreet/agent_skills](https://github.com/janestreet/agent_skills) 방식으로 바꿨습니다. 루트의 폴더 하나가 스킬 하나이고, 스킬이 아닌 hook·템플릿·가이드는 `env/`로 옮겼습니다. 플러그인·스킬 이름과 설치 명령은 그대로라 기존 설치에는 영향이 없습니다 (`claude plugin marketplace update jamong-harvest` 후 `claude plugin update jamong@jamong-harvest`로 갱신).
+
+### Added
+
+- `LICENSE.md`: 저장소 자체 파일에 MIT 라이선스 적용, 외부 출처 부분은 원본 라이선스를 따른다고 명시
+- `no-ai-slop/LICENSE`: 원본 [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)의 MIT 라이선스 (© 2026 Peter Yang)
+- `jamong/NOTICE.md`: 코딩 규율 4원칙의 출처 [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT)
+- README "License" 절: 자체 파일·외부 출처·외부 플러그인별 원본과 라이선스 표
+- `jamong/references/git-workflow.md` "PR과 머지" 절: `main`에는 PR로만 반영, squash 머지만 사용, `gh pr merge --squash --delete-branch`로 머지 후 원격·로컬 브랜치 정리, PR 제목은 커밋 제목 형식, squash·자동 브랜치 삭제 저장소 설정(`gh repo edit`) 안내
+
+### Changed
+
+- `jamong/references/git-workflow.md`: `main` 직접 커밋·푸시 허용 → 금지, 브랜치 사용을 선택에서 필수로 변경
+- `jamong/references/versioning.md`: 릴리즈 절차에 PR squash 머지 단계 추가, 태그는 `main`의 squash 커밋에 붙이도록 명시
+- `jamong/SKILL.md`: description과 참고 파일 표에 PR 생성·머지 상황 추가
+- 스킬 폴더를 루트로 이동: `skills/jamong/` → `jamong/`, `skills/no-ai-slop/` → `no-ai-slop/`
+- 스킬이 아닌 파일을 `env/`로 이동: `hooks/` → `env/hooks/`, `templates/` → `env/templates/`, `docs/guide.md` → `env/guide.md`, `docs/diff-review-summary.md` → `env/diff-review-summary.md`
+- `.claude-plugin/marketplace.json`: `jamong` 플러그인 `skills` 경로를 `./jamong`, `./no-ai-slop`으로 수정
+- `.github/workflows/release.yml`: `jamong.tar.gz`를 루트의 `jamong/`에서 생성 (아카이브 안 구조 `jamong/...`는 동일)
+- `README.md`: janestreet 형식(Skills → How to use → 외부 플러그인 → License)으로 288줄 → 76줄 축소, 폴더 직접 복사·챗봇 붙여넣기 사용법 추가
+- `env/guide.md`: README에서 옮긴 상세 설치(업데이트·삭제, Windows, 중복 설치 주의, 이전 버전 정리)를 2장에, 외부 플러그인 상세·규칙 적용 계층·릴리스·인코딩 기준을 10~13장에 추가하고 경로 갱신
+- `jamong/SKILL.md`, `no-ai-slop/SKILL.md`: description에 제외 조건 추가 (`no-ai-slop`은 트리거 문구와 함께 큰따옴표로 감쌈). 규칙 본문은 변경 없음
+- `SPEC.md`: 구조·검증 명령·경계 규칙을 새 경로로 갱신, 외부 스킬 복사 시 라이선스 표기 규칙 추가, 현재 버전 표기 `26.10.1` → `26.12.0`
+- `AGENTS.md`: 참고 문서 경로 `docs/*` → `SPEC.md`, `env/guide.md`
+
+---
+
 ## [26.11.0] - 2026-10-19
 
 Claude Code 플러그인 마켓플레이스 `jamong-harvest`로 자체 스킬과 함께 쓰는 외부 플러그인을 한 곳에서 설치할 수 있게 되었습니다. 글쓰기 편집 스킬 `no-ai-slop`을 추가하고, `jamong` 스킬의 git·버전·배포 규칙을 보강했습니다.

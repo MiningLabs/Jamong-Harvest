@@ -13,8 +13,8 @@
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/jamong",
-        "./skills/no-ai-slop"
+        "./jamong",
+        "./no-ai-slop"
       ],
       "category": "productivity",
       "homepage": "https://github.com/MiningLabs/Jamong-Harvest"

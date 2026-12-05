@@ -65,10 +65,12 @@ YY.메이저.마이너
 ### 릴리즈 절차
 
 1. CHANGELOG.md에 해당 버전 항목 작성
-2. 변경 사항 커밋: `<접두사>: <버전> <요약>` (예: `feat: 25.1.0 OAuth 로그인 추가`, [git-workflow.md](git-workflow.md) 참고)
-3. 태그 생성: `git tag 25.1.0`
-4. 태그 push: `git push origin 25.1.0`
-5. GitHub Release 생성 — 본문: 해당 버전 CHANGELOG.md 내용
+2. 작업 브랜치에서 변경 사항 커밋: `<접두사>: <버전> <요약>` (예: `feat: 25.1.0 OAuth 로그인 추가`, [git-workflow.md](git-workflow.md) 참고)
+3. PR을 만들어 squash 머지하고 `main`을 받는다: `git switch main && git pull --ff-only`
+   - 태그는 반드시 `main`의 squash 커밋에 붙인다. 작업 브랜치의 커밋은 squash 후 `main` 이력에 남지 않는다.
+4. 태그 생성: `git tag 25.1.0`
+5. 태그 push: `git push origin 25.1.0`
+6. GitHub Release 생성 — 본문: 해당 버전 CHANGELOG.md 내용
    - 저장소에 태그 push로 Release를 만드는 워크플로(예: `.github/workflows/release.yml`)가 있으면 **수동으로 생성하지 않는다.** Actions 실행 결과만 확인한다.
 
 ## 관련 규칙
