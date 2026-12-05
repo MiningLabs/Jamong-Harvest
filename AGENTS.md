@@ -15,7 +15,7 @@ Follow instructions in this order:
 
 1. Latest explicit user request
 2. Project-local `AGENTS.md`, `CLAUDE.md`, `.cursorrules`
-3. Repository docs: `README.md`, `docs/*`, `CHANGELOG.md`
+3. Repository docs: `README.md`, `SPEC.md`, `env/guide.md`, `CHANGELOG.md`
 4. Jamong global operating rules
 5. General language/framework conventions
 

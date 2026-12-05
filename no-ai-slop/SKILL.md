@@ -1,6 +1,6 @@
 ---
 name: no-ai-slop
-description: Edit drafts into sharper, more human writing while preserving the writer's personal voice, or detect AI-slop patterns without rewriting. Use when the user wants a draft clearer, more direct, more opinionated, or less AI-sounding, or asks whether writing reads as AI.
+description: "Edit drafts into sharper, more human writing while preserving the writer's personal voice, or detect AI-slop patterns without rewriting. Use when the user wants a draft clearer, more direct, more opinionated, or less AI-sounding, or asks whether writing reads as AI. Trigger phrases: 'edit this draft', 'make this less AI', 'does this sound like AI', and Korean requests about an English draft such as '이 영어 초안 다듬어줘'. Not for Korean prose (use humanize-korean) or for writing from scratch without a draft."
 ---
 
 # No AI slop

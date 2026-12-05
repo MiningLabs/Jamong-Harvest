@@ -41,7 +41,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build jamong.tar.gz
-        run: tar czf jamong.tar.gz -C skills jamong
+        run: tar czf jamong.tar.gz jamong
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
